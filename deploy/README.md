@@ -22,7 +22,7 @@ uploaded files and the certificates live in Docker volumes and in `media/`.
 - Linux with Docker Engine and Docker Compose 5.3 or later (DjangoLux uses
   `pre_start` hooks), or Docker Desktop (Windows with the WSL 2 backend, or macOS).
 - Internet access on the first start, to pull the images. The deployer
-  (`debeski/composer:latest`) must be 1.11.0 or newer; `./start.sh update self`
+  (`debeski/composer:latest`) must be 1.11.0 or newer (v0.14.0 is accepted on 1.12.0); `./start.sh update self`
   refreshes it.
 - For a public site: DNS records for every hostname in `CADDY_SITE_ADDRESS`
   pointing at this machine, and inbound TCP 80 and 443 open.
@@ -174,7 +174,8 @@ proxy container running unnoticed.
    If `.secrets/.env` has a `WEB_IMAGE=` line pinning an old version, remove it.
 3. **Update Composer to 1.11.0 or newer:** `./start.sh update self`. Wrapper 6
    pulls `debeski/composer:latest`; `./start.sh check` then reports
-   `versions: Deploying composer 1.11.x`.
+   `versions: Deploying composer` with the version installed (1.12.x from
+   `:latest`).
 4. **Repair the server's stack files:** `./start.sh check --fix`. At a terminal it lists the
    repairs and asks once. Then it asks three questions:
    - `front-proxy`: `s` skips it until `DLUX_FRONT_PROXY` is set;

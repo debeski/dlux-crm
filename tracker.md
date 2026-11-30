@@ -1,7 +1,7 @@
 # Project Tracker (Sales CRM) [Max 100 lines total]
 ## Part 1: Project Related [Max 55 lines]
 ### Current Verified Snapshot: [Max 5 lines]
-- 2026-11-28: **v0.14.0 prepared** on `feat/dlux-1-17-0` (not pushed) for DjangoLux 1.17.0 + Composer 1.11.0: nonce-only CSP + `style-src 'self'`, `dlux.cache_sessions`, wrapper 8, no docker proxy, snapshot Redis, 1.17 `manage.py`. Only the pin bump (`requirements.txt` + `tests/test_scaffold.py` exact-pin test) waits for the stables; owner wants it released right after 1.17.0 stable (customer instance stuck).
+- 2026-11-28: **v0.14.0 released** (DjangoLux 1.17.0, Composer 1.11.0 or later): PR #4 merged as `76bc682`, tag `v0.14.0`, `debeski/dlux-crm:sales-v0.14.0` = `:sales` (`sha256:692c35c1…`, amd64+arm64), GitHub release published; deploy zip `dist/crm-sales-0.14.0-deploy.zip`. 2026-11-30: accepted on Composer 1.12.0 (testbed `check` only `front-proxy`, `check --fix` changes no stack file).
 - 2026-11-24: **v0.13.0 released** (DjangoLux 1.16.3, Composer 1.10.3, schema 5): PR #2 merged as `8c65cfc`, tag `v0.13.0`, `debeski/dlux-crm:sales-v0.13.0` = `:sales` (`sha256:38661ad2…`, amd64+arm64), GitHub release published. Deploy zip `dist/crm-sales-0.13.0-deploy.zip` (from the tag tree, sha256 `5060067b…`).
 - Published image re-tested on the testbed (v0.12.0 → zip + `:sales`) and a fresh install from the zip; testbed left on the published image, stopped.
 - Product name is **Sales CRM** (repo/image `debeski/dlux-crm:sales`, project slug `dlux-crm-sales`); the old name "Switch POS" and the customer brand are gone from docs, code defaults and stored identifiers (`sales_crm_*` cookies, `sales_crm.*` settings moved by `common.0001`).
