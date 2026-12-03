@@ -1,14 +1,13 @@
 {
   "schema_version": 1,
-  "version": "0.14.0",
-  "summary": "DjangoLux 1.17.0 runtime: pages run only the scripts the server signs, the stack follows Composer 1.11 (no Docker proxy, snapshot Redis), and sessions survive a cache outage.",
+  "version": "0.14.1",
+  "summary": "DjangoLux 1.17.1 fixes: font stylesheets serve every face again, image updates from the Updates card check the stack first, and Arabic command text keeps its order.",
   "highlights": [
-    "Updated the application framework to DjangoLux 1.17.0; it needs Composer 1.11.0 and the new stack files (run ./start.sh check --fix once).",
-    "Every page runs only scripts the server signs and no inline styles, so injected script cannot run and the office security scan passes.",
-    "Redis keeps its data in snapshots, so a damaged log file can no longer stop the whole system from starting.",
-    "A short cache outage no longer signs everyone out.",
-    "The Docker proxy service is gone; Composer reads container state itself.",
-    "Deployments can limit which updates the application may request (DLUX_UPDATE_POLICY)."
+    "Updated the application framework to DjangoLux 1.17.1, a fix release; no stack-file change.",
+    "Every face of the site fonts loads again.",
+    "Options > Updates checks the stack before it installs a new image.",
+    "Built on the current Django security releases.",
+    "From v0.14.0, install it from Options > Updates or with ./start.sh update; older servers follow the deployment README."
   ],
-  "release_url": "https://github.com/debeski/dlux-crm/releases/tag/v0.14.0"
+  "release_url": "https://github.com/debeski/dlux-crm/releases/tag/v0.14.1"
 }

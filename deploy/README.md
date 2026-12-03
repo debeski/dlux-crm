@@ -22,7 +22,7 @@ uploaded files and the certificates live in Docker volumes and in `media/`.
 - Linux with Docker Engine and Docker Compose 5.3 or later (DjangoLux uses
   `pre_start` hooks), or Docker Desktop (Windows with the WSL 2 backend, or macOS).
 - Internet access on the first start, to pull the images. The deployer
-  (`debeski/composer:latest`) must be 1.11.0 or newer (v0.14.0 is accepted on 1.12.0); `./start.sh update self`
+  (`debeski/composer:latest`) must be 1.11.0 or newer (the v0.14 stack files are accepted on 1.12.0); `./start.sh update self`
   refreshes it.
 - For a public site: DNS records for every hostname in `CADDY_SITE_ADDRESS`
   pointing at this machine, and inbound TCP 80 and 443 open.
@@ -95,6 +95,9 @@ uploaded files and the certificates live in Docker volumes and in `media/`.
    `admin_pass`.
 
 ## Upgrading an existing deployment
+
+A server already on v0.14.0 follows **Updating later** below: v0.14.1 changes only
+the application image. The sections here are for servers on v0.13.0 or older.
 
 Run everything from the deployment folder (the one holding `compose.yml` and
 `.secrets/`) and keep the server's `.secrets/.env`, `media/`, `logs/` and

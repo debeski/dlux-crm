@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.14.1
+- **DjangoLux 1.17.1**: `requirements.txt` pins `django-lux[updater]==1.17.1` (from 1.17.0), DjangoLux's fix release: every face of a `/fonts/<slug>.css` stylesheet is served, the Updates card checks the stack before an image update, Arabic command text stays in order, and the start-up `dlux_context` warning is gone. No migration and no stack-file change; Composer 1.11.0 or newer still pairs.
+- **Django Security Releases**: the image is built on the current Django, which carries the 5.2.20 / 6.0.11 / 6.1.4 security fixes; no pin change is needed for them.
+- **One Start-Up Warning After The Upgrade**: for up to about 14 hours after the new image starts, each start may log a version-mismatch warning for the cached system settings (the cache was written under the older Django). It is expected and clears by itself; do not flush Redis for it, which would also sign everyone out.
+- **Upgrade**: a v0.14.0 server installs it from Options > Updates or with `./start.sh update` (`deploy/README.md` "Updating later"); older servers follow the README's upgrade sections as for v0.14.0.
+
 ## v0.14.0
 - **DjangoLux 1.17.0**: `requirements.txt` pins `django-lux[updater]==1.17.0`, paired with Composer 1.11.0. A deployment moves by an application-image update plus the release files, then one `./start.sh check --fix` (stack schema stays 5). Framework migrations are additive (`dlux.0032_singleton_cache_revision` and later); the CRM adds none. Developed against 1.17.0b3 through a local venv and a testbed overlay only; no beta pin was ever committed. The pin moved once the stables were published (wheel sha256 `ff5c4466…`).
 - **Nonce-Only Scripts, No Inline Styles (ZAP 10055, `dlux.W201`)**: `CONTENT_SECURITY_POLICY` is `script-src [SELF, NONCE]` and `style-src [SELF]`, adds `base-uri [SELF]` and `object-src [NONE]`, and `connect-src` takes `SCANLINK_CONNECT_ORIGINS` as the scaffold does.
