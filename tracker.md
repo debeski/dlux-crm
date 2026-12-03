@@ -1,6 +1,7 @@
 # Project Tracker (Sales CRM) [Max 100 lines total]
 ## Part 1: Project Related [Max 55 lines]
 ### Current Verified Snapshot: [Max 5 lines]
+- 2026-12-03: **v0.14.1 = DjangoLux 1.17.1** (fix release, no migration or stack-file change) on `feat/dlux-1-17-1`, cut from `main` e625f99.
 - 2026-11-28: **v0.14.0 released** (DjangoLux 1.17.0, Composer 1.11.0 or later): PR #4 merged as `76bc682`, tag `v0.14.0`, `debeski/dlux-crm:sales-v0.14.0` = `:sales` (`sha256:692c35c1…`, amd64+arm64), GitHub release published; deploy zip `dist/crm-sales-0.14.0-deploy.zip`. 2026-11-30: accepted on Composer 1.12.0 (testbed `check` only `front-proxy`, `check --fix` changes no stack file).
 - 2026-11-24: **v0.13.0 released** (DjangoLux 1.16.3, Composer 1.10.3, schema 5): PR #2 merged as `8c65cfc`, tag `v0.13.0`, `debeski/dlux-crm:sales-v0.13.0` = `:sales` (`sha256:38661ad2…`, amd64+arm64), GitHub release published. Deploy zip `dist/crm-sales-0.13.0-deploy.zip` (from the tag tree, sha256 `5060067b…`).
 - Published image re-tested on the testbed (v0.12.0 → zip + `:sales`) and a fresh install from the zip; testbed left on the published image, stopped.
